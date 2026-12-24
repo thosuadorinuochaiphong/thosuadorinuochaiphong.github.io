@@ -4,21 +4,25 @@ backend:
 
 locale: vi
 
-media_folder: "images"
-public_folder: "/images"
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
 
 collections:
-  - name: "bai-viet"
-    label: "Bài viết"
-    folder: "_posts"
+  - name: "bai-viet-moi"
+    label: "Bài viết mới"
+    folder: "bai-viet-moi"
     create: true
-    slug: "{{slug}}"
-    extension: "md"
+    extension: "html"
     format: "frontmatter"
+    slug: "{{slug}}"
     fields:
       - { label: "Tiêu đề", name: "title", widget: "string" }
       - { label: "Ngày đăng", name: "date", widget: "datetime" }
       - { label: "Từ khóa SEO", name: "keywords", widget: "string", required: false }
       - { label: "Mô tả SEO", name: "description", widget: "text" }
       - { label: "Ảnh đại diện", name: "thumbnail", widget: "image", required: false }
-      - { label: "Nội dung", name: "body", widget: "markdown" }
+      - label: "Nội dung HTML"
+        name: "body"
+        widget: "code"
+        default_language: "html"
+        output_code_only: true
