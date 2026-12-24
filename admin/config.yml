@@ -1,0 +1,24 @@
+backend:
+  name: turbo-github
+  turbo_site_id: 405c27b0-9c39-44ef-bc49-f460bea003c2
+
+locale: vi
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "bai-viet"
+    label: "Bài viết"
+    folder: "_posts"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Tiêu đề", name: "title", widget: "string" }
+      - { label: "Ngày đăng", name: "date", widget: "datetime" }
+      - { label: "Từ khóa SEO", name: "keywords", widget: "string", required: false }
+      - { label: "Mô tả SEO", name: "description", widget: "text" }
+      - { label: "Ảnh đại diện", name: "thumbnail", widget: "image", required: false }
+      - { label: "Nội dung", name: "body", widget: "markdown" }
