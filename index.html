@@ -114,6 +114,55 @@ footer p{color:#d8e7f5;font-size:14px;margin:5px 0}
 @media(max-width:900px){.trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.trust-grid{grid-template-columns:1fr}}
 
+
+/* Mobile-first refinements: touch targets, readable text and compact navigation */
+html{scroll-padding-top:145px}
+body{overflow-x:hidden}
+.container{width:min(1120px,calc(100% - 32px))}
+.btn{min-height:44px}
+.card,.step,.area,.contact-panel,.contact-card{min-width:0}
+img{height:auto}
+@media(max-width:900px){
+ .header-inner{gap:9px;padding:10px 0}
+ .header-inner nav{order:10;width:100%;padding:7px 2px 9px;gap:18px;overscroll-behavior-x:contain}
+ .header-inner nav a{font-size:14px;min-height:38px;display:inline-flex;align-items:center}
+ .header-inner>.btn{min-height:42px;padding:9px 12px}
+ .hero-grid{gap:22px}
+}
+@media(max-width:560px){
+ html{scroll-padding-top:155px}
+ .container{width:calc(100% - 28px)}
+ .topbar{font-size:11px;line-height:1.45;padding:6px 0}
+ .topbar .container{gap:3px}
+ .header-inner{column-gap:8px;row-gap:6px}
+ .brand{flex:1 1 100%;align-items:center}
+ .brand strong{font-size:12px;line-height:1.35}
+ .brand small{font-size:10px}
+ .header-inner>.btn{flex:1 1 auto;font-size:12px;padding:9px 8px;white-space:nowrap}
+ .header-inner>.btn.yellow{flex:0 0 auto}
+ .header-inner nav{margin-top:1px;gap:16px}
+ .hero{padding:34px 0 38px}
+ h1{font-size:clamp(27px,8vw,36px);overflow-wrap:anywhere}
+ .hero p{font-size:15px;line-height:1.65}
+ .hero-card{padding:18px}
+ .hero-card h2{font-size:21px}
+ .actions{gap:8px}
+ .actions .btn{flex:1 1 145px;padding:11px 10px;font-size:14px}
+ .section{padding:38px 0}
+ .heading{margin-bottom:22px}
+ .heading h2,.about h2{font-size:25px}
+ .card-body{padding:16px}
+ .card h3{font-size:18px}
+ .photo{height:210px}
+ .about-photo{height:240px}
+ .callout{padding:20px}
+ .callout h2{font-size:22px}
+ .contact-panel,.contact-card{padding:20px}
+ .floating{right:9px;bottom:calc(10px + env(safe-area-inset-bottom));gap:7px}
+ .floatbtn{min-height:42px;display:flex;align-items:center;padding:10px 12px}
+ footer{padding-bottom:120px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 
 <script type="application/ld+json">
