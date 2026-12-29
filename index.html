@@ -972,7 +972,16 @@ function toggleArticles() {
   }
 }
 
-function toggleMoreArticles() {\n  const extra = document.querySelectorAll("#bai-viet-moi .article-card-extra");\n  const button = document.getElementById("show-more-articles");\n  if (!button || !extra.length) return;\n  const show = extra[0].hidden;\n  extra.forEach(card => { card.hidden = !show; });\n  button.textContent = show ? "Thu gọn bài viết" : "Xem thêm bài viết";\n}\n\nfunction toggleVideos() {
+function toggleMoreArticles() {
+  const extra = document.querySelectorAll("#bai-viet-moi .article-card-extra");
+  const button = document.getElementById("show-more-articles");
+  if (!button || !extra.length) return;
+  const show = extra[0].hidden;
+  extra.forEach(card => { card.hidden = !show; });
+  button.textContent = show ? "Thu gọn bài viết" : "Xem thêm bài viết";
+}
+
+function toggleVideos() {
   const section = document.getElementById('video-cong-trinh');
   if (!section) return;
 
