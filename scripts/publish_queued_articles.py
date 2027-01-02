@@ -77,7 +77,8 @@ def main():
    desc=re.search(r'<meta name="description" content="(.*?)">',content)
    if title: cards.append(f'<article><h2><a href="/{cfg["prefix"]}bai-viet/{page.parent.name}/">{title.group(1)}</a></h2><p>{desc.group(1) if desc else ""}</p></article>')
   index=folder/"index.html"
-  index.write_text(f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bài viết | {escape(cfg["name"])}</title><meta name="robots" content="index,follow"><link rel="canonical" href="{cfg["base"]}/bai-viet/"></head><body style="font:16px/1.7 Arial,sans-serif;max-width:850px;margin:30px auto;padding:20px"><h1>Bài viết chuyên môn</h1>{"".join(cards)}<p><a href="{cfg["base"]}/">Về trang chủ</a></p></body></html>',encoding="utf-8")
+  if not index.exists():
+   index.write_text(f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bài viết | {escape(cfg["name"])}</title><meta name="robots" content="index,follow"><link rel="canonical" href="{cfg["base"]}/bai-viet/"></head><body style="font:16px/1.7 Arial,sans-serif;max-width:850px;margin:30px auto;padding:20px"><h1>Bài viết chuyên môn</h1>{"".join(cards)}<p><a href="{cfg["base"]}/">Về trang chủ</a></p></body></html>',encoding="utf-8")
   index_url=cfg["base"]+"/bai-viet/"
   if index_url not in xml: xml=re.sub(r"</urlset>\s*$",f"  <url><loc>{escape(index_url)}</loc></url>\n</urlset>\n",xml)
  sitemap.write_text(xml,encoding="utf-8")
